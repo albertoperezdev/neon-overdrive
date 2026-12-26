@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+    <meta charset="UTF-8"><meta name="google" content="notranslate">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0,
+          maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#070311">
+    <meta name="description"
+          content="NEON OVERDRIVE - Futuristic 3D arcade racer">
+    <title>NEON OVERDRIVE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main id="game"></main>
+
+    <div id="vignette"></div>
+    <div id="scanlines"></div>
+    <div id="flash"></div>
+
+    <div id="hud" class="hidden"><div id="sector" class="sector"></div><div id="power-status" class="power-status"></div>
+        <div class="hud-top">
+            <div class="glass score-panel">
+                <span class="label">SCORE</span>
+                <strong id="score">000000</strong>
+                <span class="record">
+                    BEST <b id="best">0</b>
+                </span>
+            </div>
+
+            <div class="glass multiplier-panel">
+                <span class="label">MULTIPLIER</span>
+                <strong id="multiplier">×1</strong>
+                <span class="record">CREDITS <b id="hud-credits">0</b></span>
+            </div>
+        </div>
+
+        <div class="speed-panel">
+            <div class="speed-value">
+                <strong id="speed">0</strong>
+                <span>SPEED · KM/H</span>
+            </div>
+
+            <div class="meter">
+                <div id="speed-fill"></div>
+            </div>
+
+            <div class="turbo-label">
+                <span>OVERDRIVE</span>
+                <span id="turbo-text">READY</span>
+            </div>
+
+            <div class="meter turbo-meter">
+                <div id="turbo-fill"></div>
+            </div>
+        </div>
+
+        <div id="notification"></div>
+    </div>
+
+    <div class="toolbar">
+        <button id="mute" class="icon-button"
+                aria-label="Mute audio">♪</button>
+
+        <button id="pause" class="icon-button hidden"
+                aria-label="Pause game">Ⅱ</button>
+    </div>
+
+    <section id="start-screen" class="screen">
+        <div class="menu glass">
+            <div class="eyebrow">
+                ARCADE RACING / 2089
+            </div>
+
+            <h1>NEON<span>OVERDRIVE</span></h1>
+
+            <p class="subtitle">
+                BREAK THE LIMIT
+            </p>
+
+            <div class="menu-line"></div>
+
+            <p class="description">
+                Dodge obstacles, collect energy and master the highway of the future.
+            </p>
+
+            <button id="play" class="primary-button">
+                PLAY <span>▶</span>
+            </button>
+
+            <button id="garage-open" class="secondary-button">GARAGE · <span id="menu-credits">0</span> CREDITS</button>
+            <label class="quality-label">GRAPHICS <select id="quality"><option value="low">LOW</option><option value="medium">MEDIUM</option><option value="ultra">ULTRA</option></select></label><div class="menu-record">
+                PERSONAL BEST
+                <strong id="menu-best">0</strong>
+            </div>
+
+            <div class="controls-info">
+                <div>
+                    <kbd>A</kbd> <kbd>D</kbd>
+                    <span>Steer</span>
+                </div>
+
+                <div>
+                    <kbd>SPACE</kbd>
+                    <span>Jump</span>
+                </div>
+
+                <div>
+                    <kbd>SHIFT</kbd>
+                    <span>Turbo</span>
+                </div>
+            </div>
+
+            <p class="mobile-hint">
+                Swipe to steer and jump.
+            </p>
+        </div>
+    </section>
+
+    <section id="garage-screen" class="screen hidden">
+        <div class="menu glass garage-menu">
+            <div class="eyebrow">SHIP COLLECTION</div><h2>GARAGE</h2>
+            <p>CREDITS: <strong id="garage-credits">0</strong></p>
+            <div id="garage-items"></div>
+            <button id="garage-back" class="secondary-button">MAIN MENU</button>
+        </div>
+    </section>
+    <section id="pause-screen" class="screen hidden">
+        <div class="menu glass small-menu">
+            <div class="eyebrow">SYSTEM ON HOLD</div>
+            <h2>PAUSED</h2>
+
+            <button id="resume" class="primary-button">
+                RESUME
+            </button>
+
+            <button id="quit" class="secondary-button">
+                MAIN MENU
+            </button>
+        </div>
+    </section>
+
+    <section id="gameover-screen" class="screen hidden">
+        <div class="menu glass small-menu">
+            <div class="eyebrow danger">
+                CONNECTION LOST
+            </div>
+
+            <h2>GAME OVER</h2>
+
+            <div id="new-record" class="hidden">
+                NEW BEST!
+            </div>
+
+            <div class="results">
+                <span>FINAL SCORE</span>
+                <strong id="final-score">0</strong>
+                <span>PERSONAL BEST</span>
+                <b id="final-best">0</b>
+                <span>CREDITS EARNED</span><b id="run-credits">0</b>
+            </div>
+
+            <button id="restart" class="primary-button">
+                PLAY AGAIN ↻
+            </button>
+
+            <button id="home" class="secondary-button">
+                MAIN MENU
+            </button>
+        </div>
+    </section>
+
+    <div id="touch-controls" class="hidden">
+        <div class="touch-group">
+            <button data-control="left"
+                    aria-label="Left">◀</button>
+            <button data-control="right"
+                    aria-label="Right">▶</button>
+        </div>
+
+        <div class="touch-group">
+            <button data-control="jump"
+                    aria-label="Jump">↑</button>
+            <button data-control="boost"
+                    aria-label="Turbo">⚡</button>
+        </div>
+    </div>
+
+    <div id="error" class="screen hidden">
+        <div class="menu glass">
+            <h2>GRAPHICS ERROR</h2>
+            <p>Could not initialize Three.js or WebGL.</p>
+            <p>Check your connection and graphics acceleration.</p>
+            <button class="primary-button"
+                    onclick="location.reload()">
+                RETRY
+            </button>
+        </div>
+    </div>
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js">
+    </script>
+    <script src="main.js"></script>
+</body>
+</html>
